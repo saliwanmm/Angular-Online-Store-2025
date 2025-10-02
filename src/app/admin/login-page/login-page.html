@@ -1,0 +1,29 @@
+<div class="login-container">
+    <h2>Enter to admin panel</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" formControlName="email" placeholder="Enter email"
+                [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error-message">
+                <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is necessary</span>
+                <span *ngIf="loginForm.get('email')?.errors?.['email']">Enter a correct email</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" formControlName="password" placeholder="Введіть пароль"
+                [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-message">
+                <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is necessary</span>
+                <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password should be minimum 6
+                    symbols</span>
+            </div>
+        </div>
+
+        <button type="submit" [disabled]="loginForm.invalid" class="submit-btn">
+            Enter
+        </button>
+    </form>
+</div>
